@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SommelierBot | Asistente Inteligente de Vinos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #120b0d, #2b0f16, #4a1020);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1) {
+      width: 250px;
+      height: 250px;
+      top: -50px;
+      left: -50px;
+    }
+
+    .circle:nth-child(2) {
+      width: 300px;
+      height: 300px;
+      bottom: -100px;
+      right: -100px;
+      animation-delay: 2s;
+    }
+
+    .circle:nth-child(3) {
+      width: 150px;
+      height: 150px;
+      top: 40%;
+      left: 70%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding-top: 60px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffccd5;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 60px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-text span {
+      color: #ff758f;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #e9d7dc;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 10px 25px rgba(255,77,109,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: #ff758f;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      min-width: 300px;
+    }
+
+    .card {
+      width: 420px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h2 {
+      margin-bottom: 15px;
+      color: #ffd6de;
+    }
+
+    .card-content p {
+      color: #f1dce0;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      margin-top: 100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding-bottom: 100px;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .feature-box h3 {
+      margin-bottom: 15px;
+      color: #ffb3c1;
+    }
+
+    .feature-box p {
+      color: #f4e5e8;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #d6c1c5;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <div class="container">
+
+    <nav>
+      <div class="logo">🍷 SommelierBot</div>
+    </nav>
+
+    <section class="hero">
+
+      <div class="hero-text">
+        <h1>
+          Tu asistente inteligente de <span>vinos</span>
+        </h1>
+
+        <p>
+          Descubre maridajes perfectos, tipos de vino, perfiles de sabor,
+          bodegas y recomendaciones inteligentes usando IA conversacional
+          desarrollada con Dialogflow y Webhooks.
+        </p>
+
+        <div class="buttons">
+          <a href="#" class="btn btn-primary">Probar Chatbot</a>
+          <a href="https://www.vinissimus.com/" target="_blank" class="btn btn-secondary">Explorar Vinos</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=1200&auto=format&fit=crop" alt="Vino">
+
+          <div class="card-content">
+            <h2>IA Semántica para Vinos</h2>
+            <p>
+              El chatbot analiza preguntas sobre vinos y utiliza relaciones
+              semánticas para responder dinámicamente según el tipo de comida,
+              uva o perfil del vino.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="features">
+
+      <div class="feature-box">
+        <h3>🍷 Maridajes Inteligentes</h3>
+        <p>
+          Obtén recomendaciones automáticas según el tipo de comida y el perfil ideal del vino.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🧠 IA Conversacional</h3>
+        <p>
+          El chatbot utiliza Dialogflow, Webhooks y lógica semántica para responder dinámicamente.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🍇 Información Enológica</h3>
+        <p>
+          Consulta tipos de vino, uvas, bodegas y perfiles de sabor de manera interactiva.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer>
+    Proyecto académico de Inteligencia Artificial • Desarrollado por DJ Canci
+  </footer>
+
+
+  <!-- CHATBOT DIALOGFLOW -->
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="RedVinos"
+  agent-id="3aebf9dd-980a-4004-8a9b-ed54b739f017"
+  language-code="es"
+></df-messenger>
+
+</body>
+</html>
